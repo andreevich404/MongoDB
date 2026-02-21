@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Данные о школьнике</title>
+</head>
+<body>
+    <h1>Информация о школьнике</h1>
+    <button onclick="displayStudentInfo()">Показать информацию</button>
+    <button onclick="setBirthYear()">Установить год рождения</button>
+    <button onclick="promoteStudent()">Перевести в следующий класс</button>
+
+    <h2>Результаты:</h2>
+    <div id="results"></div>
+
+    <script>
+        const schoolKid = {
+            lastName: "Иванов",
+            firstName: "Иван",
+            patronymic: "Иванович",
+            birthYear: 2009,
+            classNumber: 8,
+            favoriteSubjects: ["Математика", "Физика", "Информатика"],
+            registrationPlace: {
+                country: "Россия",
+                city: "Москва",
+                houseNumber: 12,
+                apartmentNumber: 45
+            },
+            residencePlace: {
+                country: "Россия",
+                city: "Москва",
+                houseNumber: 18,
+                apartmentNumber: 7
+            },
+            studyTerm: 11,
+
+            displayAllInfo: function() {
+                const output = `
+                    <p>Фамилия: ${this.lastName}</p>
+                    <p>Имя: ${this.firstName}</p>
+                    <p>Отчество: ${this.patronymic}</p>
+                    <p>Год рождения: ${this.birthYear}</p>
+                    <p>Класс: ${this.classNumber}</p>
+                    <p>Срок обучения: ${this.studyTerm}</p>
+                    <p>Любимые дисциплины: ${this.favoriteSubjects.join(", ")}</p>
+                    <h3>Место прописки:</h3>
+                    <p>Страна: ${this.registrationPlace.country}</p>
+                    <p>Город: ${this.registrationPlace.city}</p>
+                    <p>Номер дома: ${this.registrationPlace.houseNumber}</p>
+                    <p>Номер квартиры: ${this.registrationPlace.apartmentNumber}</p>
+                    <h3>Место проживания:</h3>
+                    <p>Страна: ${this.residencePlace.country}</p>
+                    <p>Город: ${this.residencePlace.city}</p>
+                    <p>Номер дома: ${this.residencePlace.houseNumber}</p>
+                    <p>Номер квартиры: ${this.residencePlace.apartmentNumber}</p>
+                `;
+                return output;
+            },
+
+            setBirthYear: function(year) {
+                const currentYear = new Date().getFullYear();
+                const minYear = currentYear - 200;
+
+                if (year >= minYear && year <= currentYear) {
+                    this.birthYear = year;
+                    alert("Год рождения успешно установлен.");
+                } else {
+                    alert(`Неверный год рождения. Допустимый диапазон: ${minYear}-${currentYear}.`);
+                }
+            },
+
+            promoteToNextClass: function() {
+                const maxClass = this.studyTerm;
+
+                if (this.classNumber >= maxClass) {
+                    alert(`Максимальный класс (${maxClass}) уже достигнут.`);
+                    return;
+                }
+
+                this.classNumber += 1;
+                alert(`Школьник переведен в ${this.classNumber} класс.`);
+            }
+        };
+
+        function displayStudentInfo() {
+            const resultsElement = document.getElementById("results");
+            resultsElement.innerHTML = schoolKid.displayAllInfo();
+        }
+
+        function setBirthYear() {
+            const inputYear = prompt("Введите год рождения:");
+            const parsedYear = parseInt(inputYear, 10);
+
+            if (isNaN(parsedYear)) {
+                alert("Пожалуйста, введите корректный год.");
+                return;
+            }
+
+            schoolKid.setBirthYear(parsedYear);
+            displayStudentInfo();
+        }
+
+        function promoteStudent() {
+            schoolKid.promoteToNextClass();
+            displayStudentInfo();
+        }
+    </script>
+</body>
+</html>
