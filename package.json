@@ -1,0 +1,15 @@
+{
+  "name": "scientific-journal-articles",
+  "version": "1.0.0",
+  "description": "Node.js and MongoDB application for an electronic scientific journal.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "seed": "node seed_articles.js"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^4.19.2",
+    "mongodb": "^6.8.0"
+  }
+}
