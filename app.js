@@ -45,12 +45,14 @@ function renderArticles(articles) {
   const rows = articles
     .map((article, index) => {
       const authors = article.authors.join(", ");
+      const tags = article.tags.join(", ");
       return `
         <tr>
           <td>${index + 1}</td>
           <td>${escapeHtml(article.title)}</td>
           <td>${escapeHtml(authors)}</td>
           <td>${formatDate(article.publishedAt)}</td>
+          <td>${escapeHtml(tags)}</td>
         </tr>
       `;
     })
@@ -64,6 +66,7 @@ function renderArticles(articles) {
           <th>Название</th>
           <th>Авторы</th>
           <th>Дата размещения</th>
+          <th>Теги</th>
         </tr>
       </thead>
       <tbody>${rows}</tbody>
