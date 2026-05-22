@@ -3,7 +3,6 @@
 [![Node.js](https://img.shields.io/badge/Node.js-v18+-green)](https://nodejs.org/)
 [![Express](https://img.shields.io/badge/Express-v4-blue)](https://expressjs.com/)
 [![MongoDB](https://img.shields.io/badge/MongoDB-v8+-darkgreen)](https://www.mongodb.com/)
-[![License](https://img.shields.io/badge/License-MIT-yellow)](LICENSE)
 
 Веб-приложение для создания, совместного ведения и управления списками покупок с поддержкой ролей, комментариев и фотографий товаров.
 
@@ -14,6 +13,7 @@
 ## 📋 Содержание
 
 - [Возможности](#возможности)
+- [Требования](#требования)
 - [Быстрый старт](#быстрый-старт)
 - [Установка](#установка)
 - [Структура проекта](#структура-проекта)
@@ -21,7 +21,6 @@
 - [Схема данных](#схема-данных)
 - [REST API](#rest-api)
 - [Примеры запросов MongoDB](#примеры-запросов-mongodb)
-- [Требования](#требования)
 
 ---
 
@@ -37,6 +36,14 @@
 - 💭 **Комментарии** — обсуждение товаров между участниками
 - 📊 **Прогресс-бар** — визуализация процента купленных товаров
 - 🎨 **Адаптивный дизайн** — работает на мобильных, планшетах и десктопе
+
+---
+
+## 📋 Требования
+
+- Node.js 18+
+- MongoDB 5.0+
+- pnpm 8+ (или npm 9+)
 
 ---
 
@@ -61,7 +68,7 @@ npm run seed
 npm start
 ```
 
-Приложение доступно по адресу: **http://localhost:3000**
+Приложение доступно по адресу: **<http://localhost:3000>**
 
 ### Пример данных после seed
 
@@ -82,16 +89,19 @@ npm start
 ### Шаги установки
 
 1. **Установите зависимости:**
+
    ```bash
    pnpm install
    ```
 
 2. **Создайте файл конфигурации:**
+
    ```bash
    cp server/.env.example server/.env
    ```
 
 3. **Отредактируйте `server/.env`:**
+
    ```env
    MONGO_URI=mongodb://root:password@127.0.0.1:27017/?authSource=admin
    MONGO_DB=shopping_list
@@ -99,6 +109,7 @@ npm start
    ```
 
 4. **Запустите сервер:**
+
    ```bash
    npm start
    ```
@@ -135,7 +146,6 @@ npm start
 │   ├── seed.js               # Наполнение БД тестовыми данными
 │   └── queries.js            # 10 примеров MongoDB запросов
 ├── .gitignore
-├── .npmrc                    # Конфиг pnpm (hoisting)
 ├── package.json
 └── README.md
 ```
@@ -158,18 +168,20 @@ npm start
 
 Проект использует **три отдельные коллекции**:
 
-| Сущность | Коллекция | Причина |
-|----------|-----------|---------|
-| Пользователь | `users` | Независимый жизненный цикл, используется в других сущностях |
-| Список покупок | `lists` | Самостоятельная операционная единица, связана с пользователем и товарами |
-| Товар | `items` | Часто изменяется независимо (статус, комментарии), требует индексов для фильтрации |
+| Сущность       | Коллекция | Причина                                                                            |
+| -------------- | --------- | ---------------------------------------------------------------------------------- |
+| Пользователь   | `users`   | Независимый жизненный цикл, используется в других сущностях                        |
+| Список покупок | `lists`   | Самостоятельная операционная единица, связана с пользователем и товарами           |
+| Товар          | `items`   | Часто изменяется независимо (статус, комментарии), требует индексов для фильтрации |
 
 **Почему не встраивать товары в список?**
+
 - Документ списка может содержать сотни товаров и превысить лимит 16 МБ MongoDB
 - Товар — самостоятельная единица: его статус и комментарии меняются независимо
 - Агрегация (подсчёт, фильтрация по категории) эффективнее на отдельной коллекции
 
 **Почему встраивать permissions и comments?**
+
 - Права доступа неотделимы от списка, всегда загружаются вместе
 - Комментарий не существует без товара
 - Их объём ограничен и не превышает лимит MongoDB
@@ -217,6 +229,7 @@ npm start
 **Индексы:** `{ owner: 1 }` — для быстрого поиска списков пользователя
 
 **Обоснование полей:**
+
 - `owner` выделен отдельно — владелец имеет все права
 - `permissions` встроен — права загружаются всегда с самим списком
 
@@ -250,6 +263,7 @@ npm start
 **Индексы:** `{ list: 1 }`, `{ list: 1, category: 1 }` — для фильтрации товаров
 
 **Обоснование полей:**
+
 - `category` — enum для консистентности данных
 - `comments` встроены — комментарий неотделим от товара
 
@@ -260,15 +274,17 @@ npm start
 ### Пользователи
 
 #### Получить всех пользователей
+
 ```
 GET /api/users
 ```
 
 Ответ:
+
 ```json
 [
-  { "_id": "...", "name": "Иван", "email": "ivan@test.com" },
-  { "_id": "...", "name": "Мария", "email": "maria@test.com" }
+ { "_id": "...", "name": "Иван", "email": "ivan@test.com" },
+ { "_id": "...", "name": "Мария", "email": "maria@test.com" }
 ]
 ```
 
@@ -277,6 +293,7 @@ GET /api/users
 ### Списки
 
 #### Получить списки пользователя
+
 ```
 GET /api/lists?userId=<userId>
 ```
@@ -286,6 +303,7 @@ GET /api/lists?userId=<userId>
 ---
 
 #### Создать список
+
 ```
 POST /api/lists
 Content-Type: application/json
@@ -300,6 +318,7 @@ Content-Type: application/json
 ---
 
 #### Получить список с товарами
+
 ```
 GET /api/lists/:listId?userId=<userId>
 ```
@@ -309,6 +328,7 @@ GET /api/lists/:listId?userId=<userId>
 ---
 
 #### Удалить список
+
 ```
 DELETE /api/lists/:listId?userId=<userId>
 ```
@@ -320,6 +340,7 @@ DELETE /api/lists/:listId?userId=<userId>
 ### Товары
 
 #### Добавить товар в список
+
 ```
 POST /api/lists/:listId/items
 Content-Type: application/json
@@ -339,6 +360,7 @@ Content-Type: application/json
 ---
 
 #### Переключить статус товара
+
 ```
 PATCH /api/lists/:listId/items/:itemId/toggle
 Content-Type: application/json
@@ -351,6 +373,7 @@ Content-Type: application/json
 ---
 
 #### Удалить товар
+
 ```
 DELETE /api/lists/:listId/items/:itemId?userId=<userId>
 ```
@@ -362,6 +385,7 @@ DELETE /api/lists/:listId/items/:itemId?userId=<userId>
 ### Комментарии
 
 #### Добавить комментарий к товару
+
 ```
 POST /api/lists/:listId/items/:itemId/comments
 Content-Type: application/json
@@ -379,6 +403,7 @@ Content-Type: application/json
 ### Управление доступом
 
 #### Предоставить доступ пользователю
+
 ```
 POST /api/lists/:listId/permissions
 Content-Type: application/json
@@ -395,6 +420,7 @@ Content-Type: application/json
 ---
 
 #### Отозвать доступ
+
 ```
 DELETE /api/lists/:listId/permissions/:targetUserId?userId=<userId>
 ```
@@ -412,87 +438,98 @@ npm run queries
 ### Примеры
 
 1. **Списки, владельцем которых является пользователь**
+
    ```javascript
    List.find({ owner: userId })
    ```
 
 2. **Все списки, доступные пользователю**
+
    ```javascript
    List.find({
-     $or: [
-       { owner: userId },
-       { "permissions.user": userId }
-     ]
+    $or: [{ owner: userId }, { 'permissions.user': userId }],
    })
    ```
 
 3. **Непокупленные товары в списке**
+
    ```javascript
    Item.find({ list: listId, isPurchased: false })
    ```
 
 4. **Количество купленных и непокупленных товаров по спискам**
+
    ```javascript
    Item.aggregate([
-     { $group: {
-         _id: "$list",
-         total: { $sum: 1 },
-         purchased: { $sum: { $cond: ["$isPurchased", 1, 0] } }
-       }
-     }
+    {
+     $group: {
+      _id: '$list',
+      total: { $sum: 1 },
+      purchased: { $sum: { $cond: ['$isPurchased', 1, 0] } },
+     },
+    },
    ])
    ```
 
 5. **Все товары по категориям**
+
    ```javascript
    Item.find().sort({ category: 1 })
    ```
 
 6. **Товары с комментариями**
+
    ```javascript
-   Item.find({ "comments.0": { $exists: true } })
+   Item.find({ 'comments.0': { $exists: true } })
    ```
 
 7. **Детальный вид списка с товарами и коллаборантами**
+
    ```javascript
    List.findById(listId)
-     .populate("owner", "name email")
-     .populate("permissions.user", "name email")
+    .populate('owner', 'name email')
+    .populate('permissions.user', 'name email')
    ```
 
 8. **Топ пользователей по количеству добавленных товаров**
+
    ```javascript
    Item.aggregate([
-     { $group: {
-         _id: "$addedBy",
-         count: { $sum: 1 }
-       }
+    {
+     $group: {
+      _id: '$addedBy',
+      count: { $sum: 1 },
      },
-     { $sort: { count: -1 } },
-     { $lookup: {
-         from: "users",
-         localField: "_id",
-         foreignField: "_id",
-         as: "user"
-       }
-     }
+    },
+    { $sort: { count: -1 } },
+    {
+     $lookup: {
+      from: 'users',
+      localField: '_id',
+      foreignField: '_id',
+      as: 'user',
+     },
+    },
    ])
    ```
 
 9. **Полнотекстовый поиск товаров по названию**
+
    ```javascript
-   Item.find({ $text: { $search: "молоко" } })
+   Item.find({ $text: { $search: 'молоко' } })
    ```
 
 10. **Количество товаров по категориям**
+
     ```javascript
     Item.aggregate([
-      { $group: {
-          _id: "$category",
-          count: { $sum: 1 }
-        }
+     {
+      $group: {
+       _id: '$category',
+       count: { $sum: 1 },
       },
-      { $sort: { count: -1 } }
+     },
+     { $sort: { count: -1 } },
     ])
     ```
 
@@ -501,37 +538,15 @@ npm run queries
 ## 🛠️ Используемые технологии
 
 ### Backend
+
 - **Node.js** — среда выполнения
 - **Express.js** — веб-фреймворк
 - **MongoDB** — документо-ориентированная БД
 - **Mongoose** — ODM для MongoDB с валидацией схем
 
 ### Frontend
+
 - **HTML5** — разметка
 - **CSS3** — стили (Grid, Flexbox, переменные)
 - **Vanilla JavaScript** — логика без фреймворков
 - **Fetch API** — HTTP запросы
-
-### DevOps
-- **pnpm** — менеджер зависимостей
-- **Git** — контроль версий
-
----
-
-## 📋 Требования
-
-- Node.js 18+
-- MongoDB 5.0+
-- pnpm 8+ (или npm 9+)
-
----
-
-## 📝 Лицензия
-
-MIT
-
----
-
-## 👤 Автор
-
-Ivan Andreevich
