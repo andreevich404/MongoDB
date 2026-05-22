@@ -2,7 +2,7 @@
  * Демонстрация 10 характерных запросов к БД «Организатор списков покупок».
  * Запустить: node queries.js
  */
-require("dotenv").config({ quiet: true });
+require("dotenv").config({ path: require("path").join(__dirname, "../server/.env"), quiet: true });
 
 const mongoose = require("mongoose");
 const User = require("./server/models/User");
