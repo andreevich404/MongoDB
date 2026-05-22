@@ -1,15 +1,16 @@
 {
-  "name": "scientific-journal-articles",
+  "name": "shopping-list-organizer",
   "version": "1.0.0",
-  "description": "Node.js and MongoDB application for an electronic scientific journal.",
-  "main": "app.js",
+  "description": "Веб-приложение для организации и совместного ведения списков покупок",
+  "main": "server/index.js",
   "scripts": {
-    "start": "node app.js",
-    "seed": "node seed_articles.js"
+    "start": "node server/index.js",
+    "seed": "node scripts/seed.js",
+    "queries": "node scripts/queries.js"
   },
   "dependencies": {
     "dotenv": "^17.4.2",
-    "express": "^4.19.2",
-    "mongodb": "^6.8.0"
+    "express": "^4.21.2",
+    "mongoose": "^8.5.0"
   }
 }

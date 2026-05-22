@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Новый список — Организатор покупок</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container navbar__inner">
+    <a class="navbar__brand" href="/index.html">
+      <span class="navbar__brand-icon">🛒</span>
+      <span>Списки покупок</span>
+    </a>
+    <div class="navbar__spacer"></div>
+    <div class="navbar__user" id="user-switcher"></div>
+    <a class="btn btn--primary btn--sm" href="/new-list.html">+ Новый список</a>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="container">
+    <div style="max-width:520px;">
+      <div style="margin-bottom:20px;">
+        <a class="btn btn--ghost btn--sm" href="/index.html">← Назад</a>
+      </div>
+      <h1 class="page__title" style="margin-bottom:20px;">Новый список</h1>
+      <div class="card card--pad">
+        <p id="error" class="alert alert--info" hidden></p>
+        <form id="form" class="form-grid">
+          <div class="field">
+            <label class="field__label" for="name">Название *</label>
+            <input id="name" name="name" required placeholder="Например: Еженедельные покупки">
+          </div>
+          <div class="field">
+            <label class="field__label" for="description">Описание</label>
+            <input id="description" name="description" placeholder="Необязательное описание">
+          </div>
+          <div style="display:flex;gap:10px;margin-top:4px;">
+            <button class="btn btn--primary" type="submit">Создать список</button>
+            <a class="btn btn--ghost" href="/index.html">Отмена</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="/js/new-list.js"></script>
+</body>
+</html>

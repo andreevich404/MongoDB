@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои списки — Организатор покупок</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="container navbar__inner">
+    <a class="navbar__brand" href="/index.html">
+      <span class="navbar__brand-icon">🛒</span>
+      <span>Списки покупок</span>
+    </a>
+    <div class="navbar__spacer"></div>
+    <div class="navbar__user" id="user-switcher"></div>
+    <a class="btn btn--primary btn--sm" href="/new-list.html">+ Новый список</a>
+  </div>
+</nav>
+
+<main class="page">
+  <div class="container">
+    <div class="page__header">
+      <div>
+        <h1 class="page__title">Мои списки покупок</h1>
+        <p class="page__subtitle">Списки, которыми вы владеете или к которым имеете доступ</p>
+      </div>
+      <a class="btn btn--primary" href="/new-list.html">+ Создать список</a>
+    </div>
+    <div id="content">
+      <p class="card card--pad" style="color:var(--text-muted);">Загрузка…</p>
+    </div>
+  </div>
+</main>
+
+<script type="module" src="/js/index.js"></script>
+</body>
+</html>
